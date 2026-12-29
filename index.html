@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Tiên Đạo Vô Cực</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101b25;color:#fff;font-family:system-ui}
+#game{position:relative;width:100vw;height:100dvh;overflow:hidden;background:#294b3a}
+#world{position:absolute;width:2400px;height:1800px;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;
+background-color:#477b4b;
+background-image:radial-gradient(ellipse at 18% 25%,#7eae62 0 8%,transparent 8.5%),radial-gradient(ellipse at 72% 20%,#6c9d56 0 10%,transparent 10.5%),radial-gradient(ellipse at 58% 72%,#78a95e 0 11%,transparent 11.5%),linear-gradient(35deg,transparent 0 43%,#b8a477 43% 48%,transparent 48% 100%),linear-gradient(145deg,transparent 0 56%,#b8a477 56% 61%,transparent 61% 100%)}
+#world:before{content:"";position:absolute;inset:0;background:
+radial-gradient(ellipse at 8% 72%,#2696b4 0 8%,#57c1d1 8.3%,transparent 9%),
+radial-gradient(ellipse at 85% 42%,#2696b4 0 10%,#57c1d1 10.3%,transparent 11%),
+repeating-linear-gradient(0deg,transparent 0 95px,#ffffff09 96px 98px)}
+.path{position:absolute;background:#bca77c;border:5px solid #d1bf94;border-radius:50%;box-shadow:inset 0 0 0 4px #a48c63}
+#path1{width:1500px;height:180px;left:350px;top:790px;transform:rotate(-12deg)}
+#path2{width:180px;height:1150px;left:1130px;top:350px;transform:rotate(15deg)}
+.water{position:absolute;background:linear-gradient(90deg,#237f9d,#54c5d4,#2687a5);border:8px solid #799a78;border-radius:48%;box-shadow:inset 0 0 25px #b7f6ed66}
+#lake{width:520px;height:330px;left:100px;top:1180px}
+.tree{position:absolute;width:74px;height:90px;border-radius:48% 52% 45% 55%;background:radial-gradient(circle at 35% 30%,#b0d77b 0 12%,#5b9c4b 14% 43%,#27613d 70%);border:5px solid #315d3b;box-shadow:8px 10px 0 #1d432d66}
+.bamboo{position:absolute;width:18px;height:120px;background:repeating-linear-gradient(0deg,#4d8e43 0 28px,#244f35 29px 33px);border-radius:8px}
+.stone{position:absolute;width:52px;height:38px;background:#777f79;border:4px solid #4b5d55;border-radius:35%}
+#temple{position:absolute;left:1010px;top:250px;width:360px;height:220px;background:#5b3c35;border:8px solid #302b31;clip-path:polygon(0 25%,50% 0,100% 25%,92% 40%,85% 35%,85% 100%,15% 100%,15% 35%,8% 40%);filter:drop-shadow(0 12px 5px #15251d)}
+#temple:after{content:"";position:absolute;left:145px;bottom:0;width:65px;height:95px;background:#d8a75e;border:5px solid #302b31}
+#npc{position:absolute;left:1450px;top:760px;width:58px;height:85px;background:url('assets/sage.png') center/contain no-repeat;filter:drop-shadow(0 4px 2px #17251c}
+#player{position:absolute;left:1150px;top:850px;width:90px;height:105px;background:url('assets/player.png') center/contain no-repeat;z-index:8;filter:drop-shadow(0 5px 3px #17251c)}
+.mob{position:absolute;width:86px;height:65px;background:url('assets/wolf.png') center/contain no-repeat;z-index:5}
+#fox{position:absolute;width:75px;height:65px;background:url('assets/fox.png') center/contain no-repeat;z-index:7}
+#hud{position:absolute;z-index:20;inset:10px 10px auto;display:flex;justify-content:space-between;pointer-events:none}
+.panel{background:#101c27dd;border:2px solid #8a9ca1;border-radius:12px;padding:9px 12px;box-shadow:0 4px 14px #0008}
+#stats{width:210px}#hp,#mp{height:12px;border-radius:10px;margin-top:5px;background:#34444e;overflow:hidden}#hp i{display:block;width:100%;height:100%;background:#df4652}#mp i{display:block;width:75%;height:100%;background:#399de9}
+#currency{font-weight:800;color:#f3d57c}#quest{position:absolute;z-index:20;top:105px;left:10px;max-width:250px;background:#101c27dd;border:1px solid #81918b;border-radius:10px;padding:10px;font-size:13px}
+#minimap{position:absolute;right:10px;top:85px;width:112px;height:90px;border:3px solid #b7c4a2;border-radius:8px;background:repeating-linear-gradient(45deg,#497e4c 0 8px,#64985b 8px 15px);z-index:20}
+#minimap:after{content:"";position:absolute;width:7px;height:7px;background:#fff;border-radius:50%;left:52%;top:48%}
+#controls{position:absolute;z-index:30;bottom:20px;left:15px;display:flex;gap:8px;align-items:end}
+.pad{width:116px;height:116px;border-radius:50%;background:#172b3c99;border:2px solid #c5d1d477;display:grid;place-items:center;color:white;font-size:28px;touch-action:none}
+#actions{position:absolute;z-index:30;right:15px;bottom:25px;display:flex;gap:10px;align-items:end}
+.act{width:62px;height:62px;border-radius:50%;border:2px solid #b6eaff;background:radial-gradient(#287fbd,#102e56);color:white;font-weight:900;font-size:20px;box-shadow:0 3px 10px #0008}
+#attack{width:78px;height:78px;background:radial-gradient(#f1e6bd,#806b48);color:#2a2630}
+#hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:25;color:#e7f3d9;font-size:11px;text-shadow:0 2px 3px #000;white-space:nowrap}
+</style></head>
+<body><div id="game">
+<div id="world">
+<div class="water" id="lake"></div><div class="path" id="path1"></div><div class="path" id="path2"></div><div id="temple"></div>
+<div id="npc"></div><div id="player"></div><div id="fox"></div>
+<div class="mob" style="left:760px;top:660px"></div><div class="mob" style="left:1650px;top:990px"></div><div class="mob" style="left:1880px;top:570px"></div>
+</div>
+<div id="hud"><div class="panel" id="stats"><b>Tu Tiên · Cấp 1</b><div id="hp"><i></i></div><div id="mp"><i></i></div><small>HP 1000/1000 · MP 750/1000</small></div><div class="panel" id="currency">💎 1.250 Linh Thạch<br>🟡 12 Tiên Ngọc</div></div>
+<div id="quest">📜 <b>Nhiệm vụ chính</b><br>Đến Thanh Vân Sơn và khám phá vùng đất mới (0/1)</div><div id="minimap"></div>
+<div id="controls"><div class="pad" id="pad">✥</div></div><div id="actions"><button class="act" id="skill">❄</button><button class="act" id="attack">⚔</button></div>
+<div id="hint">Dùng phím WASD / mũi tên hoặc giữ nút điều khiển để di chuyển</div></div>
+<script>
+const world=document.querySelector('#world'),player=document.querySelector('#player'),fox=document.querySelector('#fox');
+let x=1150,y=850,keys={},speed=4;
+for(let i=0;i<42;i++){let t=document.createElement('div');t.className='tree';t.style.left=(40+(i*173)%2240)+'px';t.style.top=(40+(i*257)%1640)+'px';world.append(t)}
+for(let i=0;i<18;i++){let b=document.createElement('div');b.className='bamboo';b.style.left=(200+(i*61)%2050)+'px';b.style.top=(150+(i*137)%1450)+'px';world.append(b)}
+for(let i=0;i<25;i++){let s=document.createElement('div');s.className='stone';s.style.left=(100+(i*197)%2200)+'px';s.style.top=(100+(i*113)%1600)+'px';world.append(s)}
+function render(){player.style.left=x+'px';player.style.top=y+'px';fox.style.left=(x-85)+'px';fox.style.top=(y+28)+'px';world.style.left=`calc(50% - ${x- innerWidth/2+45}px)`;world.style.top=`calc(50% - ${y-innerHeight/2+50}px)`}
+function move(dx,dy){x=Math.max(0,Math.min(2310,x+dx*speed));y=Math.max(0,Math.min(1710,y+dy*speed));render()}
+window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+function loop(){let dx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),dy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);if(dx||dy)move(dx*.707,dy*.707);requestAnimationFrame(loop)}loop();
+let interval;const pad=document.querySelector('#pad');function padMove(e){const r=pad.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);move(Math.max(-1,Math.min(1,dx/35)),Math.max(-1,Math.min(1,dy/35)))}
+pad.addEventListener('pointerdown',e=>{pad.setPointerCapture(e.pointerId);padMove(e)});pad.addEventListener('pointermove',e=>{if(e.buttons)padMove(e)});pad.addEventListener('pointerup',()=>{});document.querySelector('#attack').onclick=()=>{document.querySelector('#attack').textContent='✦';setTimeout(()=>document.querySelector('#attack').textContent='⚔',250)};document.querySelector('#skill').onclick=()=>{document.querySelector('#skill').textContent='❄️';setTimeout(()=>document.querySelector('#skill').textContent='❄',500)};render();
+</script></body></html>
